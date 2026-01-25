@@ -25,6 +25,7 @@ class JobOfferFactory extends Factory
             'contract_type' => $this->faker->randomElement(['CDI', 'CDD', 'Freelance', 'Internship']),
             'salary_range' => $this->faker->randomElement(['30k-40k', '40k-50k', '50k-70k', '70k+']),
             'status' => 'active',
+            'expires_at' => $this->faker->dateTimeBetween('now', '+3 months'),
         ];
     }
 }

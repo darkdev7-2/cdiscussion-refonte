@@ -63,10 +63,11 @@
 
                         <!-- Description -->
                         <div>
-                            <x-input-label for="description" :value="__('Job Description')" />
+                            <x-input-label for="description" :value="__('Job Description (Markdown supported)')" />
                             <textarea id="description" name="description"
-                                class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm"
-                                rows="6">{{ old('description') }}</textarea>
+                                class="mt-1 block w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 focus:border-indigo-500 dark:focus:border-indigo-600 focus:ring-indigo-500 dark:focus:ring-indigo-600 rounded-md shadow-sm font-mono text-sm"
+                                rows="10">{{ old('description') }}</textarea>
+                            <p class="mt-1 text-xs text-gray-500">You can use **bold**, *italics*, - lists, etc.</p>
                             <x-input-error class="mt-2" :messages="$errors->get('description')" />
                         </div>
 

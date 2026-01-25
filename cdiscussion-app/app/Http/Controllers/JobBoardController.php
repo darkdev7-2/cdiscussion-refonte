@@ -10,7 +10,12 @@ class JobBoardController extends Controller
 {
     public function index(Request $request)
     {
-        $query = JobOffer::with('company')->where('status', 'active');
+        $query = JobOffer::with('company')
+            ->where('status', 'active')
+            ->where(function ($q) {
+                $q->whereNull('expires_at')
+                    ->orWhere('expires_at', '>=', now());
+            });
 
         if ($request->filled('q')) {
             $search = $request->input('q');
