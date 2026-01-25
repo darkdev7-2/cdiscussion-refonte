@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+
+class CandidateProfile extends Model
+{
+    use HasFactory;
+    protected $fillable = [
+        'user_id',
+        'headline',
+        'bio',
+        'cv_path',
+        'website',
+        'skills',
+        'experience_years',
+    ];
+
+    protected $casts = [
+        'skills' => 'array',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+}
